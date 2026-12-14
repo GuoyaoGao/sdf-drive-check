@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <model name="rover">
+    <link name="chassis"/>
+    <link name="left_wheel"/>
+    <link name="right_wheel"/>
+    <joint name="left_axle" type="revolute">
+      <parent>chassis</parent>
+      <child>left_wheel</child>
+      <axis><xyz>0 1 0</xyz></axis>
+    </joint>
+    <joint name="right_axle" type="revolute">
+      <parent>chassis</parent>
+      <child>right_wheel</child>
+      <axis><xyz>0 1 0</xyz></axis>
+    </joint>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_axle</left_joint>
+      <right_joint>right_axle</right_joint>
+      <wheel_separation>0.42</wheel_separation>
+      <wheel_radius>0.09</wheel_radius>
+    </plugin>
+  </model>
+</sdf>
